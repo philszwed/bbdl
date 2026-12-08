@@ -139,16 +139,19 @@ function renderPicks(){
   const ys=ui.yr==='all'?S.years:[+ui.yr];
   $('#cards').innerHTML=S.teams.map(t=>{
     let n=0;
+    // One row per year, one column per round, like the league spreadsheet.
+    const head=`<div class="rg rh"><span></span>${[1,2,3,4,5].map(r=>`<span>R${r}</span>`).join('')}</div>`;
     const rows=ys.map(y=>{
-      const chips=[];
-      for(let r=1;r<=5;r++){
-        for(const p of S.picks.filter(p=>p[0]===y&&p[1]===r&&p[3]===t)){n++;chips.push(p[2]===t?`<span class="pk"${tc(t)}>R${r}</span>`:`<span class="pk got"${tc(p[2])}>R${r} <small>${esc(short(p[2]))}</small></span>`)}
+      const cells=[1,2,3,4,5].map(r=>{
+        const out=[];
+        for(const p of S.picks.filter(p=>p[0]===y&&p[1]===r&&p[3]===t)){n++;out.push(`<span class="pc${p[2]===t?'':' acq'}"${tc(p[2])} title="${esc(p[2]===t?'Own pick':'From '+p[2])}">${esc(p[2]===t?'Own':short(p[2]))}</span>`)}
         const mine=S.picks.find(p=>p[0]===y&&p[1]===r&&p[2]===t);
-        if(mine&&mine[3]!==t)chips.push(`<span class="pk gone"><s>R${r}</s> <small>→ <span class="tn"${tc(mine[3])}>${esc(short(mine[3]))}</span></small></span>`);
-      }
-      return `<div class="yr"><b>${y}</b><div class="pks">${chips.join('')||'<span class="status">No picks</span>'}</div></div>`;
+        if(mine&&mine[3]!==t)out.push(`<span class="pt" title="Traded to ${esc(mine[3])}">→ ${esc(short(mine[3]))}</span>`);
+        return `<span class="cl">${out.join('')||'<span class="pe">–</span>'}</span>`;
+      }).join('');
+      return `<div class="rg"><b>${y}</b>${cells}</div>`;
     }).join('');
-    return `<article class="card"><h2 class="th"${tc(t)}>${esc(t)}<small>${n} pick${n===1?'':'s'}</small></h2>${rows}</article>`;
+    return `<article class="card"><h2 class="th"${tc(t)}>${esc(t)}<small>${n} pick${n===1?'':'s'}</small></h2>${head}${rows}</article>`;
   }).join('');
   $('#notes').textContent=(S.notes||[]).join(' · ');
   const items=[];

@@ -75,6 +75,16 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 .note{font-size:14px;color:var(--mut);margin:14px 0}
 .log{margin:28px 0 40px}
 .log h2{font-size:28px;margin-bottom:8px}
+.rg{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px;padding:6px 0;border-top:1px solid var(--line);align-items:start}
+.rg.rh{border-top:0;padding:0 0 2px;font:700 14px "Barlow Condensed",sans-serif;color:var(--mut);text-align:center}
+.rg b{font:700 17px "Barlow Condensed",sans-serif;color:var(--mut);padding-top:2px}
+.cl{display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:center}
+.pc{display:block;border-radius:6px;padding:3px 2px;font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.pc[style*="#ffffff"]{border-color:#b9c7dc!important}
+.pt{display:block;font-size:11.5px;line-height:1.15;color:var(--mut);overflow-wrap:anywhere;padding:2px 0;letter-spacing:-.01em}
+.pe{color:var(--line);font-size:13px;padding:3px 0}
+.legend .pc,.legend .pt{display:inline-block;padding:2px 8px;margin-right:4px;vertical-align:middle}
+.legend{gap:6px 14px}
 .tr{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
 .tr time{color:var(--mut);font-size:14px}
 .tr.undone .mv{text-decoration:line-through;color:var(--mut)}
@@ -145,7 +155,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 
 <main id="v-picks" class="wrap" hidden>
 <div class="bar" id="yrbar"></div>
-<div class="legend"><span><span class="pk" style="background:#2e7d32;color:#fff;border-color:#2e7d32">R1</span> own pick, in the team's colours</span><span><span class="pk got" style="background:#3a8e97;color:#f8d3e1;border-color:#3a8e97">R2 <small>Kenta</small></span> acquired, in the original owner's colours</span><span><span class="pk gone"><s>R3</s> <small>→ Tyler</small></span> traded away (now held by)</span></div>
+<div class="legend"><span><span class="pc" style="background:#2e7d32;color:#fff">Own</span> the team's own pick</span><span><span class="pc" style="background:#3a8e97;color:#f8d3e1">Kenta</span> acquired, shown in the original owner's colours</span><span><span class="pt">→ Tyler</span> traded away, and who has it now</span></div>
 <div class="grid" id="cards"></div>
 <p class="note" id="notes"></p>
 <section class="log"><div class="bar" style="margin:0 0 6px"><h2>Trade log</h2><span class="sp"></span><button class="btn pri" id="submitBtn" hidden>Submit a trade</button><button class="btn edonly" id="tradeBtn">Record a trade (commissioner)</button><button class="btn edonly" id="addYr">Add next year</button></div><div id="trades"></div></section>
