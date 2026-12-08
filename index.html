@@ -132,7 +132,9 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 .prow{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:8px 6px;border-top:1px solid var(--line);align-items:center}
 .prow .n{font:700 18px "Barlow Condensed",sans-serif;color:var(--mut)}
 .prow .t small{display:block;color:var(--mut);font-size:13px}
-.prow .p{font-weight:600;text-transform:capitalize}
+.prow .p{font-weight:600}
+.prow .pm{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.prow .pin{display:grid;grid-template-columns:minmax(0,1fr) 52px 56px;gap:4px}.prow .pin input{min-width:0}
 .prow.hit{background:var(--accs);border-radius:8px}
 .prow input{width:100%;min-height:40px;padding:6px 8px}
 @media(max-width:520px){.prow{grid-template-columns:44px minmax(0,1fr)}.prow .p,.prow input{grid-column:2}}
@@ -199,7 +201,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 
 <main id="v-history" class="wrap" hidden>
 <div class="bar" id="hybar"></div>
-<div class="bar"><input type="search" id="q" placeholder="Find a player in any draft" style="flex:2 1 220px"><select id="ht" style="flex:1 1 160px"></select><button class="btn pri edonly" id="startDraft">Start next draft</button></div>
+<div class="bar"><input type="search" id="q" placeholder="Find a player or NFL team in any draft" style="flex:2 1 220px"><select id="ht" style="flex:1 1 160px"></select><button class="btn pri edonly" id="startDraft">Start next draft</button></div>
 <div id="hist"></div>
 </main>
 

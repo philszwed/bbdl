@@ -216,9 +216,9 @@ function renderHist(){
   $('#ht').innerHTML=`<option value="">Highlight a team</option>`+S.teams.map(t=>`<option${t===ui.ht?' selected':''}>${esc(t)}</option>`).join('');
   const nxt=Math.min(...S.years);$('#startDraft').textContent=`Start the ${nxt} draft`;
   const row=(y,p,lab)=>{const N=S.drafts[y].length/5;const inr=p[0]-(p[1]-1)*Math.round(N);
-    return `<div class="prow${ui.ht&&p[2]===ui.ht?' hit':''}"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t"><span class="tn"${tc(p[2])}>${esc(p[2])}</span>${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<input type="text" data-y="${y}" data-p="${p[0]}" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}">`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}</span>`}</div>`};
+    return `<div class="prow${ui.ht&&p[2]===ui.ht?' hit':''}"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t"><span class="tn"${tc(p[2])}>${esc(p[2])}</span>${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<span class="pin"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="4" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="5" value="${esc(p[5]||'')}" placeholder="Pos" aria-label="Position" maxlength="3"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="6" value="${esc(p[6]||'')}" placeholder="NFL" aria-label="NFL team" maxlength="3"></span>`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}${p[5]||p[6]?`<small class="pm">${[p[5],p[6]].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span>`}</div>`};
   const q=ui.q.trim().toLowerCase();
-  if(q){const hits=[];for(const y of ys)for(const p of S.drafts[y])if(p[4].toLowerCase().includes(q))hits.push(row(y,p,1));
+  if(q){const hits=[];for(const y of ys)for(const p of S.drafts[y])if([p[4],p[6]||''].join(' ').toLowerCase().includes(q))hits.push(row(y,p,1));
     $('#hist').innerHTML=`<div class="res"><h3 style="font-size:22px;margin:10px 0">${hits.length} match${hits.length===1?'':'es'}</h3>${hits.join('')}</div>`;return}
   const d=S.drafts[ui.hy];
   $('#hist').innerHTML=[1,2,3,4,5].map(r=>`<section class="rd"><h3>Round ${r}</h3>${d.filter(p=>p[1]===r).map(p=>row(ui.hy,p)).join('')}</section>`).join('')+'<div style="height:40px"></div>';
@@ -226,7 +226,7 @@ function renderHist(){
 $('#hybar').addEventListener('click',e=>{const b=e.target.closest('[data-hy]');if(!b)return;ui.hy=+b.dataset.hy;keep();renderHist()});
 $('#ht').onchange=e=>{ui.ht=e.target.value;keep();renderHist()};
 $('#q').oninput=e=>{ui.q=e.target.value;renderHist()};
-$('#hist').addEventListener('input',e=>{const i=e.target.closest('input[data-p]');if(!i)return;S.drafts[i.dataset.y].find(p=>p[0]===+i.dataset.p)[4]=i.value;markDirty()});
+$('#hist').addEventListener('input',e=>{const i=e.target.closest('input[data-p]');if(!i)return;const p=S.drafts[i.dataset.y].find(p=>p[0]===+i.dataset.p);while(p.length<7)p.push('');const f=+i.dataset.f;p[f]=f===4?i.value:i.value.trim().toUpperCase();markDirty()});
 $('#startDraft').onclick=()=>{
   const y=Math.min(...S.years);
   $('#ov').innerHTML=`<div class="ov"><form class="dlg" id="df"><h2>Start the ${y} draft</h2><p class="status">Set the draft order (same order every round). Each slot is filled with whoever owns that pick right now, and ${y} moves from the pick tracker into draft history, where you can type in the players. A new ${Math.max(...S.years)+1} year is added to the tracker.</p><div class="ord">${S.teams.map((t,i)=>`<label>${i+1}<select data-i="${i}">${S.teams.map(u=>`<option${u===t?' selected':''}>${esc(u)}</option>`).join('')}</select></label>`).join('')}</div><p class="status" id="derr"></p><div class="bar"><span class="sp"></span><button type="button" class="btn" id="dc">Cancel</button><button class="btn pri">Create draft board</button></div></form></div>`;
