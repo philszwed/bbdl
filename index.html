@@ -65,8 +65,11 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 .pks{display:flex;flex-wrap:wrap;gap:5px}
 .pk{display:inline-flex;gap:4px;align-items:baseline;border-radius:7px;padding:3px 8px;font-weight:600;font-size:14px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .pk small{font-weight:500;font-size:13px;color:var(--mut)}
-.pk.got{background:var(--accs);border-color:var(--acc)}
-.pk.got small{color:inherit}
+.pk.got{background:var(--accs);border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
+.pk.got small{color:inherit;opacity:.9}
+.pk .tn,.prow .tn{display:inline-block;border-radius:5px;padding:0 6px;border:1px solid transparent;font-weight:600}
+.card h2.th{margin:-14px -14px 8px;padding:10px 14px;border-radius:13px 13px 0 0;border-bottom:1px solid}
+.card h2.th small{color:inherit;opacity:.85}
 .pk.gone{background:var(--gone);color:var(--mut);border-style:dashed}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut);margin:0 0 14px}
 .note{font-size:14px;color:var(--mut);margin:14px 0}
@@ -142,7 +145,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 
 <main id="v-picks" class="wrap" hidden>
 <div class="bar" id="yrbar"></div>
-<div class="legend"><span><span class="pk">R1</span> own pick</span><span><span class="pk got">R2 <small>Kenta</small></span> acquired (original owner)</span><span><span class="pk gone"><s>R3</s> <small>→ Tyler</small></span> traded away (now held by)</span></div>
+<div class="legend"><span><span class="pk" style="background:#2e7d32;color:#fff;border-color:#2e7d32">R1</span> own pick, in the team's colours</span><span><span class="pk got" style="background:#3a8e97;color:#f8d3e1;border-color:#3a8e97">R2 <small>Kenta</small></span> acquired, in the original owner's colours</span><span><span class="pk gone"><s>R3</s> <small>→ Tyler</small></span> traded away (now held by)</span></div>
 <div class="grid" id="cards"></div>
 <p class="note" id="notes"></p>
 <section class="log"><div class="bar" style="margin:0 0 6px"><h2>Trade log</h2><span class="sp"></span><button class="btn pri" id="submitBtn" hidden>Submit a trade</button><button class="btn edonly" id="tradeBtn">Record a trade (commissioner)</button><button class="btn edonly" id="addYr">Add next year</button></div><div id="trades"></div></section>

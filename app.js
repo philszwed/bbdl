@@ -14,6 +14,7 @@ const API=REPO?`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tc=t=>{const c=S&&S.colors&&S.colors[t];if(!c)return '';const edge=/^#f{6}$/i.test(c[0])?'#b9c7dc':c[0];return ` style="background:${esc(c[0])};color:${esc(c[1])};border-color:${esc(edge)}"`};
 const short=n=>n==='Alex Zoco'?'Zoco':n;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
@@ -141,13 +142,13 @@ function renderPicks(){
     const rows=ys.map(y=>{
       const chips=[];
       for(let r=1;r<=5;r++){
-        for(const p of S.picks.filter(p=>p[0]===y&&p[1]===r&&p[3]===t)){n++;chips.push(p[2]===t?`<span class="pk">R${r}</span>`:`<span class="pk got">R${r} <small>${esc(short(p[2]))}</small></span>`)}
+        for(const p of S.picks.filter(p=>p[0]===y&&p[1]===r&&p[3]===t)){n++;chips.push(p[2]===t?`<span class="pk"${tc(t)}>R${r}</span>`:`<span class="pk got"${tc(p[2])}>R${r} <small>${esc(short(p[2]))}</small></span>`)}
         const mine=S.picks.find(p=>p[0]===y&&p[1]===r&&p[2]===t);
-        if(mine&&mine[3]!==t)chips.push(`<span class="pk gone"><s>R${r}</s> <small>→ ${esc(short(mine[3]))}</small></span>`);
+        if(mine&&mine[3]!==t)chips.push(`<span class="pk gone"><s>R${r}</s> <small>→ <span class="tn"${tc(mine[3])}>${esc(short(mine[3]))}</span></small></span>`);
       }
       return `<div class="yr"><b>${y}</b><div class="pks">${chips.join('')||'<span class="status">No picks</span>'}</div></div>`;
     }).join('');
-    return `<article class="card"><h2>${esc(t)}<small>${n} pick${n===1?'':'s'}</small></h2>${rows}</article>`;
+    return `<article class="card"><h2 class="th"${tc(t)}>${esc(t)}<small>${n} pick${n===1?'':'s'}</small></h2>${rows}</article>`;
   }).join('');
   $('#notes').textContent=(S.notes||[]).join(' · ');
   const items=[];
@@ -208,7 +209,7 @@ function renderHist(){
   $('#ht').innerHTML=`<option value="">Highlight a team</option>`+S.teams.map(t=>`<option${t===ui.ht?' selected':''}>${esc(t)}</option>`).join('');
   const nxt=Math.min(...S.years);$('#startDraft').textContent=`Start the ${nxt} draft`;
   const row=(y,p,lab)=>{const N=S.drafts[y].length/5;const inr=p[0]-(p[1]-1)*Math.round(N);
-    return `<div class="prow${ui.ht&&p[2]===ui.ht?' hit':''}"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t">${esc(p[2])}${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<input type="text" data-y="${y}" data-p="${p[0]}" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}">`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}</span>`}</div>`};
+    return `<div class="prow${ui.ht&&p[2]===ui.ht?' hit':''}"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t"><span class="tn"${tc(p[2])}>${esc(p[2])}</span>${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<input type="text" data-y="${y}" data-p="${p[0]}" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}">`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}</span>`}</div>`};
   const q=ui.q.trim().toLowerCase();
   if(q){const hits=[];for(const y of ys)for(const p of S.drafts[y])if(p[4].toLowerCase().includes(q))hits.push(row(y,p,1));
     $('#hist').innerHTML=`<div class="res"><h3 style="font-size:22px;margin:10px 0">${hits.length} match${hits.length===1?'':'es'}</h3>${hits.join('')}</div>`;return}
