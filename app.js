@@ -301,7 +301,7 @@ function openCommish(){
   $('#ov').innerHTML=`<div class="ov"><form class="dlg" id="cf"><h2>Commissioner sign-in</h2>
   ${token?`<p>You're signed in on this phone and can edit with the <b>Edit</b> button.</p><div class="bar"><span class="sp"></span><button type="button" class="btn" id="cout">Sign out</button><button type="button" class="btn pri" id="cdone">Done</button></div>`:
   `<p class="status">Only the commissioner needs this. Everyone else can just browse.</p>
-  <ol><li>On GitHub, open <b>Settings → Developer settings → Fine-grained tokens → Generate new token</b>.</li><li>Under repository access choose <b>Only select repositories</b> and pick <b>${where}</b>.</li><li>Under permissions set <b>Contents</b> to <b>Read and write</b>, then generate and copy the token.</li></ol>
+  <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a> in a web browser (the GitHub app doesn't have it). Name it "BBDL app" and pick the longest expiration.</li><li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <b>${where}</b>.</li><li>Under <b>Permissions</b> set <b>Contents</b> to <b>Read and write</b>, tap <b>Generate token</b> and copy it (it starts with github_pat_).</li></ol>
   <label class="f" for="tok">Paste the token</label><input type="password" id="tok" autocomplete="off" style="width:100%" placeholder="github_pat_…">
   <p class="status" id="cerr"></p><div class="bar"><span class="sp"></span><button type="button" class="btn" id="cdone">Cancel</button><button class="btn pri">Sign in</button></div>`}</form></div>`;
   $('#cdone').onclick=()=>$('#ov').innerHTML='';
