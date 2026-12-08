@@ -74,6 +74,10 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 .log h2{font-size:28px;margin-bottom:8px}
 .tr{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
 .tr time{color:var(--mut);font-size:14px}
+.tr.undone .mv{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:4px}
+.tag.live{background:#1f8a4c;color:#fff}.tag.off{background:var(--gone);color:var(--mut);border:1px solid var(--line)}
+.log .card{padding:10px 12px}
 
 .rd h3{font-size:22px;margin:22px 0 6px;color:var(--mut)}
 .prow{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:8px 6px;border-top:1px solid var(--line);align-items:center}
@@ -141,7 +145,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 <div class="legend"><span><span class="pk">R1</span> own pick</span><span><span class="pk got">R2 <small>Kenta</small></span> acquired (original owner)</span><span><span class="pk gone"><s>R3</s> <small>→ Tyler</small></span> traded away (now held by)</span></div>
 <div class="grid" id="cards"></div>
 <p class="note" id="notes"></p>
-<section class="log"><div class="bar" style="margin:0 0 6px"><h2>Trade log</h2><span class="sp"></span><button class="btn pri edonly" id="tradeBtn">Record a trade</button><button class="btn edonly" id="addYr">Add next year</button></div><div id="trades"></div></section>
+<section class="log"><div class="bar" style="margin:0 0 6px"><h2>Trade log</h2><span class="sp"></span><button class="btn pri" id="submitBtn" hidden>Submit a trade</button><button class="btn edonly" id="tradeBtn">Record a trade (commissioner)</button><button class="btn edonly" id="addYr">Add next year</button></div><div id="trades"></div></section>
 </main>
 
 <main id="v-history" class="wrap" hidden>
@@ -158,6 +162,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 <button class="btn edtoggle" id="edBtn" hidden>Edit</button>
 <div id="ov"></div>
 
+<script src="firebase-config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

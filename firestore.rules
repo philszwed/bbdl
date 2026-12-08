@@ -1,0 +1,17 @@
+rules_version = '2';
+// BBDL trade log: anyone can read it and add entries; nobody can edit or delete
+// entries from the app. Remove bad entries in the Firebase console if ever needed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /events/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['type', 'by', 'note', 'target', 'moves'])
+        && request.resource.data.type in ['trade', 'reverse']
+        && request.resource.data.by is string && request.resource.data.by.size() > 0 && request.resource.data.by.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.target is string && request.resource.data.target.size() <= 100
+        && request.resource.data.moves is string && request.resource.data.moves.size() <= 2000;
+      allow update, delete: if false;
+    }
+  }
+}
