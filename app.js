@@ -331,7 +331,7 @@ function golfDefault(){
     holes:Array.from({length:18},(_,i)=>({par:4,note:'',bonus:0})),matches:[]};
 }
 const G=()=>S&&S.golf;
-const gkey=()=>String(G()?G().year:'');
+const gkey=()=>String(G()?(G().key||G().year):'');
 const gTeamStyle=i=>{const t=G().teams[i];return ` style="background:${esc(t.color)};color:${esc(t.text)}"`};
 
 async function fetchGolf(){
@@ -492,7 +492,7 @@ function openGolfSetup(){
     <button type="button" class="btn" id="gAddM">Add a match</button>
     <h3 class="gh3">Holes</h3><p class="status">Rules show on each hole while people score. Bonus points go to whichever team wins that hole's challenge.</p>
     <div class="ghset">${g.holes.map((h,i)=>`<div><b>${i+1}</b><select data-hp="${i}" aria-label="Par">${[3,4,5].map(p=>`<option${h.par===p?' selected':''}>${p}</option>`).join('')}</select><input type="text" data-hn="${i}" value="${esc(h.note)}" placeholder="Hole rule, e.g. Long drive hole!"><select data-hb="${i}" aria-label="Bonus points">${[0,0.5,1,2].map(v=>`<option value="${v}"${h.bonus===v?' selected':''}>${v?'+'+fmtPts(v)+' pt':'No bonus'}</option>`).join('')}</select></div>`).join('')}</div>
-    <p class="status" id="gferr"></p><div class="bar"><span class="sp"></span><button type="button" class="btn" id="gfc">Cancel</button><button class="btn pri">Save setup</button></div></form></div>`;
+    <label class="ck" style="margin-top:14px"><input type="checkbox" id="gFresh">Start fresh: clear the leaderboard and all scores (use this when the real tournament or a new year starts)</label><p class="status" id="gferr"></p><div class="bar"><span class="sp"></span><button type="button" class="btn" id="gfc">Cancel</button><button class="btn pri">Save setup</button></div></form></div>`;
     const f=$('#gf');
     const read=()=>{g.name=$('#gName').value.trim()||'The BBDL Invitational';g.year=parseInt($('#gYear').value,10)||g.year;g.date=$('#gDate').value.trim();g.course=$('#gCourse').value.trim();
       f.querySelectorAll('[data-tn]').forEach(x=>g.teams[x.dataset.tn].name=x.value.trim()||('Team '+(+x.dataset.tn+1)));
@@ -510,7 +510,8 @@ function openGolfSetup(){
     f.onsubmit=e=>{e.preventDefault();read();
       const bad=g.matches.findIndex(m=>(m.format==='singles'&&(m.a.length!==1||m.b.length!==1))||!m.a.length||!m.b.length);
       if(bad>=0){$('#gferr').textContent=`Match ${bad+1} needs players on both sides${g.matches[bad].format==='singles'?' (one each for singles)':''}.`;return}
-      S.golf=g;$('#ov').innerHTML='';commit('Tournament saved')};
+      if(!g.key||$('#gFresh').checked)g.key=String(g.year).slice(0,4)+Math.random().toString(36).slice(2,6);
+    S.golf=g;$('#ov').innerHTML='';commit('Tournament saved')};
   };
   draw();
 }
