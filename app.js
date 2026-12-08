@@ -15,7 +15,7 @@ const API=REPO?`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tc=t=>{const c=S&&S.colors&&S.colors[t];if(!c)return '';const edge=/^#f{6}$/i.test(c[0])?'#b9c7dc':c[0];return ` style="background:${esc(c[0])};color:${esc(c[1])};border-color:${esc(edge)}"`};
-const short=n=>n==='Alex Zoco'?'Zoco':n;
+const short=n=>n;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 let B=ls.get('bbdl-data',null),S=null,EV=ls.get('bbdl-events',[]),evInfo=new Map(),loadedAt=ls.get('bbdl-loaded',0),sha=ls.get('bbdl-sha',null);
