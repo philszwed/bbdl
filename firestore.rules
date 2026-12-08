@@ -13,5 +13,16 @@ service cloud.firestore {
         && request.resource.data.moves is string && request.resource.data.moves.size() <= 2000;
       allow update, delete: if false;
     }
+    // The BBDL Invitational: hole-by-hole scores. Add-only, like the trade log.
+    match /golf/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['ev', 'm', 'h', 's', 'by'])
+        && request.resource.data.ev is string && request.resource.data.ev.size() <= 10
+        && request.resource.data.m is string && request.resource.data.m.size() <= 40
+        && request.resource.data.h is string && request.resource.data.h.size() <= 2
+        && request.resource.data.s is string && request.resource.data.s.size() <= 600
+        && request.resource.data.by is string && request.resource.data.by.size() <= 40;
+      allow update, delete: if false;
+    }
   }
 }

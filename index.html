@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BBDL Draft Picks</title>
+<title>Big Boy Dynasty League 2.0 (BBDL)</title>
 <meta name="description" content="Big Boy Dynasty League: rookie pick tracker, draft history and league constitution.">
 <meta name="theme-color" content="#0d4a2a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -34,10 +34,12 @@ button{cursor:pointer}
 .hd{background:var(--turf);color:#fff;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.09) calc(10% - 2px) 10%),linear-gradient(180deg,var(--turf),var(--turf2));position:sticky;top:0;z-index:4}
 .hd .wrap{padding-top:calc(var(--st) + 14px);padding-bottom:0}
 .hd .top{display:flex;align-items:center;gap:10px}
-.hd h1{font-size:clamp(28px,5vw,48px);letter-spacing:.01em;flex:1}
+.hd h1{font-size:clamp(26px,5vw,44px);letter-spacing:.01em;flex:1}
+.hd h1 .ab{color:#ffb27f;white-space:nowrap}
 .hd p{margin:2px 0 10px;color:#cfe3d6;font-size:14px}
 .hd .ib{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-height:40px;min-width:40px;padding:0 10px;font-weight:600;font-size:14px}
-.tabs{display:flex;gap:2px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * max(4vw,14px))}
+.tabs::-webkit-scrollbar{display:none}
 .tabs a{color:#e5f1e9;text-decoration:none;padding:10px 12px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;flex:0 1 auto;white-space:nowrap;font-size:15px}
 .tabs a[aria-current]{background:var(--bg);color:var(--ink)}
 @media(max-width:420px){.tabs a{padding:10px 9px;font-size:14px}}
@@ -85,6 +87,40 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 .pe{color:var(--line);font-size:13px;padding:3px 0}
 .legend .pc,.legend .pt{display:inline-block;padding:2px 8px;margin-right:4px;vertical-align:middle}
 .legend{gap:6px 14px}
+.ghead{text-align:center;margin:18px 0 10px}.ghead h1{font-size:clamp(32px,7vw,48px)}
+.gscore{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gteam{border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gteam span{font:700 20px "Barlow Condensed",sans-serif}.gteam b{font:700 52px/1 "Barlow Condensed",sans-serif}.gteam small{opacity:.85;font-size:13px}
+.gh2{font-size:24px;margin:24px 0 8px}.gh3{font-size:20px;margin:18px 0 6px}
+.gmatch{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px}
+.gside{font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}.gside.r{justify-content:flex-end;text-align:right}.gside.lead{font-weight:800}
+.gside i,.gname i,.gind i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.gst{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;font-size:14px;max-width:140px}
+.gst i{font-style:normal;border-radius:6px;padding:2px 8px}.gst small{font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.gbon{padding:6px 0;border-top:1px solid var(--line)}
+.gind>div{display:grid;grid-template-columns:24px 1fr auto 60px;gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
+.gind>div span:nth-child(2){display:flex;gap:6px;align-items:center;font-weight:600}.gind b{font-size:18px}
+.gholes>div{display:grid;grid-template-columns:28px 52px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.gholes>div.sp{background:var(--accs);border-radius:8px;padding:7px 6px}
+.gholes b{font:700 18px "Barlow Condensed",sans-serif}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px}
+.gcardh{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:14px 0 0}
+.gcardh>span{border-radius:10px;padding:8px;font-weight:700;font-size:14px;text-align:center}
+.gcardh b{text-align:center;font-size:15px}.gcardh b i{font-style:normal;border-radius:6px;padding:3px 8px}
+.gholebar{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0 12px}
+.gholebar button{min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;padding:0;position:relative}
+.gholebar button.on{outline:3px solid var(--acc);outline-offset:1px}
+.gholebar small{position:absolute;right:2px;top:0;font-size:10px}
+.ghole .row2{display:flex;align-items:baseline;justify-content:space-between}.ghole h2{font-size:30px}
+.gnote{background:var(--accs);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0;font-size:15px}
+.gstep{display:grid;grid-template-columns:1fr 48px 60px 48px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.gname{display:flex;gap:6px;align-items:center;font-weight:600}
+.gstep button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:700}
+.gstep input{min-height:48px;text-align:center;font-size:22px;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+.ghset>div{display:grid;grid-template-columns:24px 58px 1fr 100px;gap:6px;align-items:center;padding:4px 0}
+.ghset input,.ghset select{min-height:40px;padding:6px}
+.gmset .ck{font-size:15px}
+@media(max-width:520px){.ghset>div{grid-template-columns:24px 54px 1fr}.ghset>div select[data-hb]{grid-column:2/4}}
 .tr{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
 .tr time{color:var(--mut);font-size:14px}
 .tr.undone .mv{text-decoration:line-through;color:var(--mut)}
@@ -146,9 +182,9 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 </head>
 <body>
 <header class="hd"><div class="wrap">
-<div class="top"><h1>BBDL 2.0 Rookie Draft</h1><button class="ib" id="refreshBtn" aria-label="Refresh">↻</button></div>
-<p id="sub">Pick tracker, draft history and league constitution</p>
-<nav class="tabs" id="tabs"><a href="#picks">Pick tracker</a><a href="#history">Draft history</a><a href="#constitution">Constitution</a></nav>
+<div class="top"><h1>Big Boy Dynasty League 2.0 <span class="ab">(BBDL)</span></h1><button class="ib" id="refreshBtn" aria-label="Refresh">↻</button></div>
+<p id="sub">Pick tracker, draft history, the Invitational and the league constitution</p>
+<nav class="tabs" id="tabs"><a href="#picks">Pick tracker</a><a href="#history">Draft history</a><a href="#golf">Invitational</a><a href="#constitution">Constitution</a></nav>
 </div></header>
 
 <div class="wrap"><div class="banner" id="installBanner" hidden><div class="sp"><b>Put BBDL on your home screen</b><span id="installHow"></span></div><button class="btn pri" id="installBtn" hidden>Install</button><button class="x" id="installX" aria-label="Dismiss">×</button></div></div>
@@ -166,6 +202,8 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 <div class="bar"><input type="search" id="q" placeholder="Find a player in any draft" style="flex:2 1 220px"><select id="ht" style="flex:1 1 160px"></select><button class="btn pri edonly" id="startDraft">Start next draft</button></div>
 <div id="hist"></div>
 </main>
+
+<main id="v-golf" class="wrap" hidden><div id="golf"></div></main>
 
 <main id="v-constitution" class="wrap" hidden><div class="con" id="con"></div></main>
 
