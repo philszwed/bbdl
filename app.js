@@ -26,7 +26,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const dyears=()=>S?Object.keys(S.drafts).map(Number).sort((a,b)=>b-a):[];
 const ui={yr:'all',hy:null,ht:'',q:''};
 Object.assign(ui,ls.get('bbdl-ui',{}));ui.q='';
-const keep=()=>ls.set('bbdl-ui',{yr:ui.yr,hy:ui.hy,ht:ui.ht,view:ui.view});
+const keep=()=>ls.set('bbdl-ui',{yr:ui.yr,hy:ui.hy,ht:ui.ht,hp:ui.hp,view:ui.view});
 
 /* ---------- loading data ---------- */
 function utf8b64(s){const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)}
@@ -211,20 +211,35 @@ $('#addYr').onclick=()=>{const y=Math.max(...S.years)+1;S.years.push(y);for(let 
 
 /* ---------- draft history ---------- */
 function renderHist(){
-  const ys=dyears();if(!ys.includes(+ui.hy))ui.hy=ys[0];
-  $('#hybar').innerHTML=ys.map(y=>`<button class="chip" data-hy="${y}" aria-pressed="${+ui.hy===y}">${y}</button>`).join('');
-  $('#ht').innerHTML=`<option value="">Highlight a team</option>`+S.teams.map(t=>`<option${t===ui.ht?' selected':''}>${esc(t)}</option>`).join('');
+  const ys=dyears();if(ui.hy!=='all'&&!ys.includes(+ui.hy))ui.hy=ys[0];
+  $('#hybar').innerHTML=['all',...ys].map(y=>`<button class="chip" data-hy="${y}" aria-pressed="${String(ui.hy)===String(y)}">${y==='all'?'All years':y}</button>`).join('');
+  const POS=['QB','RB','WR','TE','K','P'].filter(x=>ys.some(y=>S.drafts[y].some(p=>p[5]===x)));
+  if(ui.hp&&!POS.includes(ui.hp))ui.hp='';
+  $('#hpbar').innerHTML=['',...POS].map(x=>`<button class="chip" data-hp="${x}" aria-pressed="${(ui.hp||'')===x}">${x||'All positions'}</button>`).join('');
+  $('#ht').innerHTML=`<option value="">All teams</option>`+S.teams.map(t=>`<option${t===ui.ht?' selected':''}>${esc(t)}</option>`).join('');
   const nxt=Math.min(...S.years);$('#startDraft').textContent=`Start the ${nxt} draft`;
   const row=(y,p,lab)=>{const N=S.drafts[y].length/5;const inr=p[0]-(p[1]-1)*Math.round(N);
-    return `<div class="prow${ui.ht&&p[2]===ui.ht?' hit':''}"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t"><span class="tn"${tc(p[2])}>${esc(p[2])}</span>${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<span class="pin"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="4" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="5" value="${esc(p[5]||'')}" placeholder="Pos" aria-label="Position" maxlength="3"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="6" value="${esc(p[6]||'')}" placeholder="NFL" aria-label="NFL team" maxlength="3"></span>`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}${p[5]||p[6]?`<small class="pm">${[p[5],p[6]].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span>`}</div>`};
+    return `<div class="prow"><span class="n">${lab?`${y}<br>`:''}${p[1]}.${String(inr).padStart(2,'0')}</span><span class="t"><span class="tn"${tc(p[2])}>${esc(p[2])}</span>${p[3]?`<small>${esc(p[3])}</small>`:''}</span>${editing&&!lab?`<span class="pin"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="4" value="${esc(p[4])}" placeholder="Player drafted" aria-label="Player at pick ${p[0]}"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="5" value="${esc(p[5]||'')}" placeholder="Pos" aria-label="Position" maxlength="3"><input type="text" data-y="${y}" data-p="${p[0]}" data-f="6" value="${esc(p[6]||'')}" placeholder="NFL" aria-label="NFL team" maxlength="3"></span>`:`<span class="p">${esc(p[4])||'<span class="status">Not picked yet</span>'}${p[5]||p[6]?`<small class="pm">${[p[5],p[6]].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span>`}</div>`};
+  // Filters: team (only that team's picks), position, and text search. Any of them on
+  // shows matching picks year by year; with none, a single year shows round by round.
   const q=ui.q.trim().toLowerCase();
-  if(q){const hits=[];for(const y of ys)for(const p of S.drafts[y])if([p[4],p[6]||''].join(' ').toLowerCase().includes(q))hits.push(row(y,p,1));
-    $('#hist').innerHTML=`<div class="res"><h3 style="font-size:22px;margin:10px 0">${hits.length} match${hits.length===1?'':'es'}</h3>${hits.join('')}</div>`;return}
-  const d=S.drafts[ui.hy];
-  $('#hist').innerHTML=[1,2,3,4,5].map(r=>`<section class="rd"><h3>Round ${r}</h3>${d.filter(p=>p[1]===r).map(p=>row(ui.hy,p)).join('')}</section>`).join('')+'<div style="height:40px"></div>';
+  const ok=p=>(!ui.ht||p[2]===ui.ht)&&(!ui.hp||p[5]===ui.hp)&&(!q||[p[4],p[6]||''].join(' ').toLowerCase().includes(q));
+  const showYs=ui.hy==='all'?ys:[+ui.hy];
+  const filtered=!!(ui.ht||ui.hp||q);
+  let total=0;
+  const html=showYs.map(y=>{
+    const ps=S.drafts[y].filter(ok);total+=ps.length;
+    if(!ps.length)return '';
+    if(!filtered&&showYs.length===1)return [1,2,3,4,5].map(r=>`<section class="rd"><h3>Round ${r}</h3>${ps.filter(p=>p[1]===r).map(p=>row(y,p)).join('')}</section>`).join('');
+    return `<section class="rd"><h3>${y}<span class="status" style="font:500 15px Barlow,sans-serif;margin-left:8px">${ps.length} pick${ps.length===1?'':'s'}</span></h3>${ps.map(p=>row(y,p)).join('')}</section>`;
+  }).join('');
+  const summary=filtered?`<p class="status" style="margin:6px 0 0"><b>${total}</b> pick${total===1?'':'s'}${ui.ht?` by <span class="tn"${tc(ui.ht)}>${esc(ui.ht)}</span>`:''}${ui.hp?` · ${esc(ui.hp)} only`:''}${q?` · matching “${esc(ui.q.trim())}”`:''}${ui.hy==='all'?' · all years':' · '+esc(ui.hy)} <button class="chip" id="hclear" style="margin-left:6px;min-height:32px;padding:4px 10px">Clear filters</button></p>`:'';
+  $('#hist').innerHTML=summary+(html||'<p class="empty" style="margin-top:14px">No picks match.</p>')+'<div style="height:40px"></div>';
+  const c=$('#hclear');if(c)c.onclick=()=>{ui.ht='';ui.hp='';ui.q='';$('#q').value='';keep();renderHist()};
 }
-$('#hybar').addEventListener('click',e=>{const b=e.target.closest('[data-hy]');if(!b)return;ui.hy=+b.dataset.hy;keep();renderHist()});
-$('#ht').onchange=e=>{ui.ht=e.target.value;keep();renderHist()};
+$('#hybar').addEventListener('click',e=>{const b=e.target.closest('[data-hy]');if(!b)return;ui.hy=b.dataset.hy==='all'?'all':+b.dataset.hy;keep();renderHist()});
+$('#hpbar').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;ui.hp=b.dataset.hp;keep();renderHist()});
+$('#ht').onchange=e=>{ui.ht=e.target.value;if(ui.ht)ui.hy='all';keep();renderHist()};
 $('#q').oninput=e=>{ui.q=e.target.value;renderHist()};
 $('#hist').addEventListener('input',e=>{const i=e.target.closest('input[data-p]');if(!i)return;const p=S.drafts[i.dataset.y].find(p=>p[0]===+i.dataset.p);while(p.length<7)p.push('');const f=+i.dataset.f;p[f]=f===4?i.value:i.value.trim().toUpperCase();markDirty()});
 $('#startDraft').onclick=()=>{

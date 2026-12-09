@@ -53,9 +53,9 @@ button{cursor:pointer}
 select,input[type=text],input[type=search],input[type=date],input[type=password],textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px}
 .status{font-size:14px;color:var(--mut)}
 .editon .edonly{display:revert}.edonly{display:none}
-#yrbar,#hybar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * max(4vw,14px));margin-right:calc(-1 * max(4vw,14px));padding:0 max(4vw,14px)}
-#yrbar::-webkit-scrollbar,#hybar::-webkit-scrollbar{display:none}
-#yrbar .chip,#hybar .chip{flex:0 0 auto}
+#yrbar,#hybar,#hpbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * max(4vw,14px));margin-right:calc(-1 * max(4vw,14px));padding:0 max(4vw,14px)}
+#yrbar::-webkit-scrollbar,#hybar::-webkit-scrollbar,#hpbar::-webkit-scrollbar{display:none}
+#yrbar .chip,#hybar .chip,#hpbar .chip{flex:0 0 auto}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
@@ -201,6 +201,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 
 <main id="v-history" class="wrap" hidden>
 <div class="bar" id="hybar"></div>
+<div class="bar" id="hpbar" style="margin-top:-6px"></div>
 <div class="bar"><input type="search" id="q" placeholder="Find a player or NFL team in any draft" style="flex:2 1 220px"><select id="ht" style="flex:1 1 160px"></select><button class="btn pri edonly" id="startDraft">Start next draft</button></div>
 <div id="hist"></div>
 </main>
