@@ -1,6 +1,6 @@
 // Keeps the app working offline. Pages and data try the network first so updates show up right away.
-const CACHE='bbdl-v10';
-const SHELL=['./','index.html','app.js','firebase-config.js','data.json','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const CACHE='bbdl-v11';
+const SHELL=['./','index.html','app.js','firebase-config.js','data.json','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

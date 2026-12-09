@@ -35,6 +35,7 @@ button{cursor:pointer}
 .hd .wrap{padding-top:calc(var(--st) + 14px);padding-bottom:0}
 .hd .top{display:flex;align-items:center;gap:10px}
 .hd h1{font-size:clamp(26px,5vw,44px);letter-spacing:.01em;flex:1}
+.hd .logo{width:52px;height:52px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .hd h1 .ab{color:#ffb27f;white-space:nowrap}
 .hd p{margin:2px 0 10px;color:#cfe3d6;font-size:14px}
 .hd .ib{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-height:40px;min-width:40px;padding:0 10px;font-weight:600;font-size:14px}
@@ -184,7 +185,7 @@ select,input[type=text],input[type=search],input[type=date],input[type=password]
 </head>
 <body>
 <header class="hd"><div class="wrap">
-<div class="top"><h1>Big Boy Dynasty League 2.0 <span class="ab">(BBDL)</span></h1><button class="ib" id="refreshBtn" aria-label="Refresh">↻</button></div>
+<div class="top"><img src="icons/logo.png" alt="" class="logo" width="52" height="52"><h1>Big Boy Dynasty League 2.0 <span class="ab">(BBDL)</span></h1><button class="ib" id="refreshBtn" aria-label="Refresh">↻</button></div>
 <p id="sub">Pick tracker, draft history, the Invitational and the league constitution</p>
 <nav class="tabs" id="tabs"><a href="#picks">Pick tracker</a><a href="#history">Draft history</a><a href="#golf">Invitational</a><a href="#constitution">Constitution</a></nav>
 </div></header>
