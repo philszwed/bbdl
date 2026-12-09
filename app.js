@@ -308,7 +308,7 @@ async function save(){
 }
 $('#saveNow').onclick=save;
 $('#edBtn').onclick=()=>{editing=!editing;render()};
-$('#refreshBtn').onclick=()=>refresh(false);
+$('#refreshBtn').onclick=()=>{checkUpdate();refresh(false)};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault()}});
 
 function openCommish(){
@@ -545,8 +545,16 @@ $('#installBtn').onclick=async()=>{if(!bip)return;bip.prompt();await bip.userCho
 $('#installX').onclick=()=>{$('#installBanner').hidden=true;ls.set('bbdl-hide-install',true)};
 addEventListener('appinstalled',()=>{$('#installBanner').hidden=true});
 
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-loadedAt>60000)refresh(true)});
+// App updates: check for a new version on open, on ↻ and when the app comes back to the
+// foreground, and reload into it as soon as it's installed (unless edits are unsaved).
+let swReg=null;
+const checkUpdate=()=>{if(swReg)swReg.update().catch(()=>{})};
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloading||dirty||saving)return;reloading=true;location.reload()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;checkUpdate()}).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;checkUpdate();if(Date.now()-loadedAt>60000)refresh(true)});
 
 /* ---------- boot ---------- */
 addEventListener('hashchange',()=>{ui.view=location.hash.slice(1);keep();route();scrollTo(0,0)});
