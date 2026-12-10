@@ -1,0 +1,42 @@
+name: Back up trades
+
+# Runs on the 1st of every month. Each run refreshes backups/latest.json; the runs in
+# January, April, July and October also keep a dated copy (backups/firebase-YYYY-MM-DD.json).
+# The monthly commit also stops GitHub from switching the schedule off, which it does
+# after 60 days without any activity in a public repo.
+# You can also run it by hand from the Actions tab ("Run workflow"); that keeps a dated copy too.
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-trades
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download the trade log and golf scores
+        run: |
+          month=$(date -u +%m)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [[ "$month" =~ ^(01|04|07|10)$ ]]; then
+            node .github/scripts/backup-firestore.mjs --dated
+          else
+            node .github/scripts/backup-firestore.mjs
+          fi
+      - name: Commit the backup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898613+github-actions[bot]@users.noreply.github.com"
+          git add backups
+          git commit -m "Back up trade log ($(date -u +%Y-%m-%d))" || { echo "Nothing to save"; exit 0; }
+          git push
